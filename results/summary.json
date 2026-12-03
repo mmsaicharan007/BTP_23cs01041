@@ -1,0 +1,97 @@
+{
+  "exp1_theory": {
+    "pigou_ne_avg": 1.0,
+    "pigou_so_avg": 0.75,
+    "pigou_poa": 1.3333333333333333,
+    "braess_no_shortcut_ne_avg": 1.5,
+    "braess_with_shortcut_ne_avg": 2.0,
+    "braess_with_shortcut_so_avg": 1.5,
+    "braess_poa": 1.3333333333333333
+  },
+  "exp2_warehouse_static": {
+    "warehouse_agents": 20,
+    "initial_sc": 889.8000000000001,
+    "ne_rr_sc": 802.6,
+    "ne_regret_sc": 789.4000000000001,
+    "so_est_sc": 793.0000000000001,
+    "empirical_poa": 0.9954602774274905,
+    "moves_rr": 12,
+    "moves_rand": 13,
+    "moves_regret": 9,
+    "all_converged": true
+  },
+  "exp3_mapf_vs_brd": {
+    "sweep": [
+      {
+        "k": 4,
+        "ind_soc": 60,
+        "ind_col": 0,
+        "pp_soc": 60,
+        "pp_col": 0,
+        "pp_ms": 0.5206000059843063,
+        "cbs_success": true,
+        "cbs_soc": 60,
+        "cbs_ms": 0.4893000004813075,
+        "brd_soc": 60,
+        "brd_col": 0,
+        "brd_ms": 2.028800023254007
+      },
+      {
+        "k": 8,
+        "ind_soc": 128,
+        "ind_col": 16,
+        "pp_soc": 134,
+        "pp_col": 0,
+        "pp_ms": 1.867600018158555,
+        "cbs_success": true,
+        "cbs_soc": 129,
+        "cbs_ms": 379.83900000108406,
+        "brd_soc": 129,
+        "brd_col": 0,
+        "brd_ms": 4.772599961142987
+      },
+      {
+        "k": 12,
+        "ind_soc": 189,
+        "ind_col": 21,
+        "pp_soc": 197,
+        "pp_col": 0,
+        "pp_ms": 2.7378000086173415,
+        "cbs_success": false,
+        "cbs_soc": null,
+        "cbs_ms": 868.513899971731,
+        "brd_soc": 191,
+        "brd_col": 0,
+        "brd_ms": 7.074399967677891
+      },
+      {
+        "k": 16,
+        "ind_soc": 243,
+        "ind_col": 28,
+        "pp_soc": 258,
+        "pp_col": 0,
+        "pp_ms": 3.8972999900579453,
+        "cbs_success": false,
+        "cbs_soc": null,
+        "cbs_ms": 776.6698999912478,
+        "brd_soc": 247,
+        "brd_col": 0,
+        "brd_ms": 10.339399974327534
+      },
+      {
+        "k": 20,
+        "ind_soc": 298,
+        "ind_col": 43,
+        "pp_soc": 299,
+        "pp_col": 4,
+        "pp_ms": 30.847600020933896,
+        "cbs_success": false,
+        "cbs_soc": null,
+        "cbs_ms": 527.3655999917537,
+        "brd_soc": 307,
+        "brd_col": 0,
+        "brd_ms": 12.378700019326061
+      }
+    ]
+  }
+}

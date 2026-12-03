@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Strategic Multi-Agent Path Finding with Congestion Games — BTP Poster</title>
+  <style>
+    @page {
+      size: 42in 21in;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 42in;
+      height: 21in;
+      background-color: #F5F7FA;
+      color: #1A2744;
+      font-family: "Inter", "Helvetica Neue", "Helvetica", "Arial", sans-serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      overflow: hidden;
+    }
+
+    .poster {
+      width: 42in;
+      height: 21in;
+      background-color: #F5F7FA;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* ================= HEADER ================= */
+    .header {
+      background-color: #1A2744;
+      color: #F5F7FA;
+      padding: 0.42in 0.85in 0.40in 0.85in;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 0.08in solid #4A90D9;
+      height: 2.95in;
+      flex-shrink: 0;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.36in;
+      max-width: 30.2in;
+    }
+
+    .logo-badge {
+      width: 2.05in;
+      height: 2.05in;
+      background-color: #F5F7FA;
+      border: 2.5pt solid #4A90D9;
+      border-radius: 0.14in;
+      padding: 0.1in;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .header-left {
+      max-width: 27.5in;
+    }
+
+    .dept-tag {
+      font-size: 15pt;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #4A90D9;
+      margin-bottom: 0.1in;
+    }
+
+    .title {
+      font-size: 48pt;
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      color: #F5F7FA;
+    }
+
+    .header-right {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      gap: 0.09in;
+      padding-left: 0.5in;
+      border-left: 2pt solid #4A90D9;
+    }
+
+    .meta-name {
+      font-size: 22pt;
+      font-weight: 700;
+      color: #F5F7FA;
+    }
+
+    .meta-roll {
+      font-size: 18pt;
+      font-weight: 600;
+      color: #4A90D9;
+      letter-spacing: 0.06em;
+    }
+
+    .meta-sup {
+      font-size: 16.5pt;
+      font-weight: 500;
+      color: #F5F7FA;
+      margin-top: 0.04in;
+    }
+
+    /* ================= MAIN 3-COLUMN BODY ================= */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.12fr 1.18fr;
+      gap: 0.55in;
+      padding: 0.42in 0.85in 0.25in 0.85in;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.22in;
+      height: 100%;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 0.16in;
+      border-bottom: 2.5pt solid #1A2744;
+      padding-bottom: 0.08in;
+      margin-bottom: 0.14in;
+    }
+
+    .section-num {
+      font-size: 22pt;
+      font-weight: 800;
+      color: #4A90D9;
+    }
+
+    .section-title {
+      font-size: 23pt;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #1A2744;
+    }
+
+    p {
+      font-size: 15.5pt;
+      line-height: 1.44;
+      color: #1A2744;
+    }
+
+    .subhead {
+      font-size: 16.5pt;
+      font-weight: 700;
+      color: #1A2744;
+      margin-top: 0.12in;
+      margin-bottom: 0.06in;
+      display: flex;
+      align-items: center;
+      gap: 0.1in;
+    }
+
+    .subhead-dot {
+      width: 0.11in;
+      height: 0.11in;
+      background-color: #4A90D9;
+      display: inline-block;
+      border-radius: 50%;
+    }
+
+    ul.clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.11in;
+    }
+
+    ul.clean-list li {
+      font-size: 15pt;
+      line-height: 1.4;
+      padding-left: 0.24in;
+      position: relative;
+      color: #1A2744;
+    }
+
+    ul.clean-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.1in;
+      width: 0.09in;
+      height: 0.09in;
+      background-color: #4A90D9;
+    }
+
+    .math-box {
+      border: 1.8pt solid #1A2744;
+      border-left: 6pt solid #4A90D9;
+      padding: 0.18in 0.24in;
+      background-color: #F5F7FA;
+      display: flex;
+      flex-direction: column;
+      gap: 0.09in;
+    }
+
+    .math-eq {
+      font-family: "Cambria Math", "Georgia", serif;
+      font-size: 17pt;
+      font-weight: 600;
+      color: #1A2744;
+    }
+
+    .math-caption {
+      font-size: 13.8pt;
+      color: #1A2744;
+      line-height: 1.35;
+    }
+
+    .dual-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.2in;
+    }
+
+    .card {
+      border: 1.5pt solid #1A2744;
+      padding: 0.16in 0.2in;
+      background-color: #F5F7FA;
+    }
+
+    .card-accent {
+      border-top: 4.5pt solid #4A90D9;
+    }
+
+    .card-title {
+      font-size: 15pt;
+      font-weight: 800;
+      color: #1A2744;
+      margin-bottom: 0.05in;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .card-body {
+      font-size: 13.8pt;
+      line-height: 1.36;
+      color: #1A2744;
+    }
+
+    /* ================= CENTRAL NETWORK GRAPH ================= */
+    .network-panel {
+      border: 1.8pt solid #1A2744;
+      padding: 0.18in 0.22in 0.14in 0.22in;
+      background-color: #F5F7FA;
+    }
+
+    .panel-label {
+      font-size: 13.5pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #4A90D9;
+      margin-bottom: 0.06in;
+    }
+
+    .network-svg {
+      width: 100%;
+      height: 3.45in;
+      display: block;
+    }
+
+    .arch-flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.14in;
+      align-items: stretch;
+    }
+
+    .arch-step {
+      border: 1.5pt solid #1A2744;
+      padding: 0.13in 0.14in;
+      text-align: center;
+      position: relative;
+    }
+
+    .arch-step.highlight {
+      background-color: #1A2744;
+      color: #F5F7FA;
+    }
+
+    .arch-step.highlight .arch-title,
+    .arch-step.highlight .arch-sub {
+      color: #F5F7FA;
+    }
+
+    .arch-step.highlight .arch-tag {
+      color: #4A90D9;
+    }
+
+    .arch-tag {
+      font-size: 11.5pt;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #4A90D9;
+      margin-bottom: 0.03in;
+    }
+
+    .arch-title {
+      font-size: 14pt;
+      font-weight: 800;
+      color: #1A2744;
+      margin-bottom: 0.03in;
+    }
+
+    .arch-sub {
+      font-size: 12.2pt;
+      line-height: 1.3;
+      color: #1A2744;
+    }
+
+    /* ================= RESULTS COLUMN ================= */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.18in;
+    }
+
+    .kpi-box {
+      border: 1.6pt solid #1A2744;
+      border-top: 5pt solid #4A90D9;
+      padding: 0.11in 0.16in;
+      background-color: #F5F7FA;
+    }
+
+    .kpi-val {
+      font-size: 28pt;
+      font-weight: 800;
+      color: #1A2744;
+      line-height: 1.05;
+    }
+
+    .kpi-val span {
+      color: #4A90D9;
+    }
+
+    .kpi-label {
+      font-size: 12.5pt;
+      font-weight: 700;
+      color: #1A2744;
+      margin-top: 0.03in;
+    }
+
+    .kpi-note {
+      font-size: 11.5pt;
+      color: #1A2744;
+      margin-top: 0.02in;
+    }
+
+    .fig-frame {
+      border: 1.4pt solid #1A2744;
+      padding: 0.08in 0.12in;
+      background-color: #F5F7FA;
+    }
+
+    .fig-frame img {
+      width: 100%;
+      max-height: 3.1in;
+      object-fit: contain;
+      display: block;
+    }
+
+    .results-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13pt;
+    }
+
+    .results-table th {
+      background-color: #1A2744;
+      color: #F5F7FA;
+      padding: 0.08in 0.1in;
+      text-align: center;
+      font-weight: 700;
+      border: 1pt solid #1A2744;
+    }
+
+    .results-table td {
+      padding: 0.07in 0.1in;
+      text-align: center;
+      border: 1pt solid #1A2744;
+      color: #1A2744;
+    }
+
+    .results-table td.emph {
+      font-weight: 800;
+      color: #1A2744;
+      border-bottom: 2.5pt solid #4A90D9;
+    }
+
+    /* ================= HORIZONTAL TIMELINE ================= */
+    .timeline-strip {
+      margin: 0 0.85in;
+      padding: 0.22in 0.35in;
+      border-top: 2pt solid #1A2744;
+      border-bottom: 2pt solid #1A2744;
+      height: 2.22in;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .timeline-heading {
+      font-size: 15pt;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #1A2744;
+      margin-bottom: 0.16in;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .timeline-heading span {
+      color: #4A90D9;
+    }
+
+    .timeline-track {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.4in;
+      position: relative;
+    }
+
+    .timeline-line {
+      position: absolute;
+      top: 0.21in;
+      left: 1.5in;
+      right: 1.5in;
+      height: 2.5pt;
+      background-color: #4A90D9;
+      z-index: 1;
+    }
+
+    .phase-item {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .phase-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.1in;
+      background-color: #F5F7FA;
+      padding-right: 0.14in;
+      margin-bottom: 0.08in;
+    }
+
+    .phase-circle {
+      width: 0.42in;
+      height: 0.42in;
+      border-radius: 50%;
+      background-color: #1A2744;
+      color: #F5F7FA;
+      font-size: 14pt;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2.5pt solid #4A90D9;
+    }
+
+    .phase-title {
+      font-size: 15.5pt;
+      font-weight: 800;
+      color: #1A2744;
+    }
+
+    .phase-desc {
+      font-size: 13.5pt;
+      line-height: 1.35;
+      color: #1A2744;
+    }
+
+    /* ================= FOOTER ================= */
+    .footer {
+      padding: 0.25in 0.85in 0.35in 0.85in;
+      display: grid;
+      grid-template-columns: 1.45fr 1.25fr 0.48fr;
+      gap: 0.55in;
+      align-items: center;
+      height: 2.75in;
+      flex-shrink: 0;
+    }
+
+    .footer-block h3 {
+      font-size: 17pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #1A2744;
+      border-bottom: 2pt solid #4A90D9;
+      padding-bottom: 0.05in;
+      margin-bottom: 0.1in;
+    }
+
+    .next-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.08in 0.28in;
+    }
+
+    .next-item {
+      font-size: 13.8pt;
+      line-height: 1.35;
+      color: #1A2744;
+      padding-left: 0.30in;
+      position: relative;
+    }
+
+    .next-item::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      top: -0.01in;
+      color: #4A90D9;
+      font-weight: 800;
+    }
+
+    .ref-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.06in;
+    }
+
+    .ref-list li {
+      font-size: 12.8pt;
+      line-height: 1.32;
+      color: #1A2744;
+    }
+
+    .ref-list strong {
+      color: #1A2744;
+    }
+
+    .qr-box {
+      border: 2pt solid #1A2744;
+      padding: 0.12in;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 2.05in;
+      background-color: #F5F7FA;
+    }
+
+    .qr-box img {
+      width: 1.44in;
+      height: 1.44in;
+      object-fit: contain;
+      display: block;
+    }
+
+    .qr-caption {
+      margin-top: 0.08in;
+      font-size: 11.5pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #1A2744;
+    }
+  </style>
+</head>
+<body>
+  <div class="poster">
+    <!-- ==================== PROMINENT BURGUNDY HEADER ==================== -->
+    <header class="header">
+      <div class="header-brand">
+        <div class="logo-badge">
+          <img src="assets/iitbbs_logo.png" alt="IIT Bhubaneswar Logo" />
+        </div>
+        <div class="header-left">
+          <div class="dept-tag">Department of Computer Science and Engineering, SECS, IIT Bhubaneswar</div>
+          <h1 class="title">Strategic Multi-Agent Path Finding with Congestion Games</h1>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="meta-name">Mohan Sai Charan.M</div>
+        <div class="meta-roll">23CS01041</div>
+        <div class="meta-sup">Supervisor: Prof. Manoranjan Satpathy</div>
+      </div>
+    </header>
+
+    <!-- ==================== THREE-COLUMN MAIN BODY ==================== -->
+    <main class="main-grid">
+      <!-- COLUMN 1: MOTIVATION & PROBLEM STATEMENT -->
+      <section class="col">
+        <div>
+          <div class="section-header">
+            <h2 class="section-title">Motivation &amp; Problem Statement</h2>
+          </div>
+          <p>
+            Classical Multi-Agent Path Finding (MAPF) relies on centralized planners enforcing hard collision avoidance, which scales poorly as fleet density grows. Conversely, autonomous agents in warehouses and road networks act <strong>selfishly</strong>, selecting individually shortest routes that induce severe edge congestion and degrade global throughput.
+          </p>
+        </div>
+
+        <div class="math-box">
+          <div class="math-eq">G = (N, G=(V,E), {(sᵢ, tᵢ)}ᵢ∈N, {cₑ(x)}ₑ∈E)</div>
+          <div class="math-caption">
+            Each player <em>i</em> selects path <em>Pᵢ</em> minimizing <em>Jᵢ(P) = Σₑ∈Pᵢ cₑ(xₑ(P))</em> under non-decreasing edge latency <em>cₑ(x)</em> (Affine, BPR, or Bottleneck).
+          </div>
+          <div class="math-eq">Φ(P) = Σₑ∈E Σⱼ₌₁ˣᵉ⁽ᴾ⁾ cₑ(j) &nbsp;&nbsp;|&nbsp;&nbsp; PoA = max SC(NE) / SC(P*)</div>
+          <div class="math-caption">
+            <strong>Rosenthal's Potential Φ(P)</strong> guarantees finite convergence of Best-Response Dynamics to a Pure Nash Equilibrium (NE). <strong>Price of Anarchy (PoA)</strong> quantifies efficiency loss from selfishness.
+          </div>
+        </div>
+
+        <div>
+          <div class="subhead"><span class="subhead-dot"></span>Dual Environment Formulation</div>
+          <div class="dual-cards">
+            <div class="card card-accent">
+              <div class="card-title">Static Routing Game</div>
+              <div class="card-body">
+                Agents pick spatial paths on weighted graphs &amp; 2D grids. Edge load <em>xₑ</em> counts total traversals, enabling exact verification of Pigou, Braess's Paradox &amp; PoA bounds.
+              </div>
+            </div>
+            <div class="card card-accent">
+              <div class="card-title">Time-Expanded MAPF</div>
+              <div class="card-body">
+                Agents traverse space-time states <em>(v, t)</em> with wait actions. Steep congestion penalties on shared <em>(v, t)</em> bridge selfish equilibrium directly with collision-free MAPF.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="subhead"><span class="subhead-dot"></span>Complexity Observation</div>
+          <ul class="clean-list">
+            <li><strong>Best Response:</strong> Reduces cleanly to single-agent Dijkstra / Space-Time A* with residual weights <em>wₑ = cₑ(xₑ⁻ⁱ + 1)</em>.</li>
+            <li><strong>Global Optimum:</strong> Joint social-optimal routing and worst-case NE selection remain combinatorially hard as agent density scales.</li>
+          </ul>
+        </div>
+
+        <div class="math-box">
+          <div class="card-title">Implemented Latency Cost Functions cₑ(x)</div>
+          <div class="math-caption">
+            <strong>Affine:</strong> <em>aₑx + bₑ</em> &nbsp;|&nbsp;
+            <strong>BPR Road:</strong> <em>t₀(1 + α(x/Cₑ)ᵝ)</em> &nbsp;|&nbsp;
+            <strong>Bottleneck:</strong> <em>b + p·max(0, x − 1)²</em> &nbsp;|&nbsp;
+            <strong>Marginal Toll:</strong> <em>c(x) + (x − 1)[c(x) − c(x − 1)]</em>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLUMN 2: ALGORITHMS, ARCHITECTURE & CENTRAL NETWORK GRAPH -->
+      <section class="col">
+        <div>
+          <div class="section-header">
+            <h2 class="section-title">Algorithms, Architecture &amp; Method</h2>
+          </div>
+        </div>
+
+        <!-- CENTRAL NETWORK GRAPH -->
+        <div class="network-panel">
+          <div class="panel-label">Strategic Congestion Routing — Shared Bottleneck &amp; Equilibrium Rerouting</div>
+          <svg class="network-svg" viewBox="0 0 760 275" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrow-burg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1A2744" />
+              </marker>
+              <marker id="arrow-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#4A90D9" />
+              </marker>
+            </defs>
+
+            <!-- Background structural grid hint -->
+            <rect x="6" y="6" width="748" height="263" fill="#F5F7FA" stroke="#1A2744" stroke-width="1" stroke-dasharray="4 4" />
+
+            <!-- Upper alternate path (Rerouted Agent A2 in Muted Rose) -->
+            <path d="M 92 138 Q 210 42 378 52" fill="none" stroke="#4A90D9" stroke-width="4.5" marker-end="url(#arrow-rose)" />
+            <path d="M 412 54 Q 560 52 652 128" fill="none" stroke="#4A90D9" stroke-width="4.5" marker-end="url(#arrow-rose)" />
+
+            <!-- Central shared congested corridor (Thick Burgundy) -->
+            <line x1="96" y1="142" x2="255" y2="142" stroke="#1A2744" stroke-width="6.5" marker-end="url(#arrow-burg)" />
+            <line x1="295" y1="142" x2="465" y2="142" stroke="#1A2744" stroke-width="8" marker-end="url(#arrow-burg)" />
+            <line x1="505" y1="142" x2="646" y2="142" stroke="#1A2744" stroke-width="6.5" marker-end="url(#arrow-burg)" />
+
+            <!-- Lower bypass / Braess cross-link -->
+            <line x1="92" y1="154" x2="260" y2="220" stroke="#1A2744" stroke-width="2.5" marker-end="url(#arrow-burg)" />
+            <line x1="298" y1="226" x2="466" y2="226" stroke="#1A2744" stroke-width="2.5" marker-end="url(#arrow-burg)" />
+            <line x1="502" y1="220" x2="652" y2="154" stroke="#1A2744" stroke-width="2.5" marker-end="url(#arrow-burg)" />
+
+            <!-- Cross edges -->
+            <line x1="280" y1="164" x2="280" y2="204" stroke="#4A90D9" stroke-width="2.8" stroke-dasharray="5 4" marker-end="url(#arrow-rose)" />
+            <line x1="486" y1="204" x2="486" y2="164" stroke="#1A2744" stroke-width="2.4" stroke-dasharray="5 4" marker-end="url(#arrow-burg)" />
+
+            <!-- Nodes -->
+            <circle cx="72" cy="142" r="24" fill="#1A2744" stroke="#4A90D9" stroke-width="3" />
+            <text x="72" y="147" text-anchor="middle" fill="#F5F7FA" font-size="15" font-weight="800">sᵢ</text>
+
+            <circle cx="395" cy="54" r="20" fill="#F5F7FA" stroke="#4A90D9" stroke-width="3" />
+            <text x="395" y="59" text-anchor="middle" fill="#1A2744" font-size="13.5" font-weight="800">v₁</text>
+
+            <circle cx="280" cy="142" r="20" fill="#F5F7FA" stroke="#1A2744" stroke-width="3" />
+            <text x="280" y="147" text-anchor="middle" fill="#1A2744" font-size="13.5" font-weight="800">u</text>
+
+            <circle cx="486" cy="142" r="20" fill="#F5F7FA" stroke="#1A2744" stroke-width="3" />
+            <text x="486" y="147" text-anchor="middle" fill="#1A2744" font-size="13.5" font-weight="800">v</text>
+
+            <circle cx="280" cy="226" r="18" fill="#F5F7FA" stroke="#1A2744" stroke-width="2.5" />
+            <text x="280" y="231" text-anchor="middle" fill="#1A2744" font-size="13" font-weight="700">w₁</text>
+
+            <circle cx="486" cy="226" r="18" fill="#F5F7FA" stroke="#1A2744" stroke-width="2.5" />
+            <text x="486" y="231" text-anchor="middle" fill="#1A2744" font-size="13" font-weight="700">w₂</text>
+
+            <circle cx="672" cy="142" r="24" fill="#1A2744" stroke="#4A90D9" stroke-width="3" />
+            <text x="672" y="147" text-anchor="middle" fill="#F5F7FA" font-size="15" font-weight="800">tᵢ</text>
+
+            <!-- Annotations -->
+            <rect x="292" y="17" width="210" height="22" fill="#F5F7FA" />
+            <text x="397" y="31" text-anchor="middle" fill="#4A90D9" font-size="12.5" font-weight="800">BRD Reroute: c(x⁻¹+1) Lower</text>
+
+            <rect x="307" y="111" width="152" height="20" fill="#F5F7FA" />
+            <text x="383" y="125" text-anchor="middle" fill="#1A2744" font-size="12.5" font-weight="800">Bottleneck: cₑ(xₑ) ↑</text>
+
+            <text x="383" y="258" text-anchor="middle" fill="#1A2744" font-size="12" font-weight="700">
+              Agents A₁, A₃ share central edge (u→v); Agent A₂ deviates via v₁ to reach Nash Equilibrium
+            </text>
+          </svg>
+        </div>
+
+        <!-- SYSTEM ARCHITECTURE PIPELINE -->
+        <div class="arch-flow">
+          <div class="arch-step">
+            <div class="arch-tag">INPUT</div>
+            <div class="arch-title">Graph &amp; Map</div>
+            <div class="arch-sub">Static, Warehouse &amp; MovingAI Grids</div>
+          </div>
+          <div class="arch-step">
+            <div class="arch-tag">MODEL</div>
+            <div class="arch-title">Latency cₑ(x)</div>
+            <div class="arch-sub">Affine, BPR, Bottleneck &amp; Marginal Toll</div>
+          </div>
+          <div class="arch-step highlight">
+            <div class="arch-tag">SOLVER</div>
+            <div class="arch-title">BRD + MAPF</div>
+            <div class="arch-sub">Space-Time A*, PP, CBS &amp; 3-Schedule BRD</div>
+          </div>
+          <div class="arch-step">
+            <div class="arch-tag">OUTPUT</div>
+            <div class="arch-title">Equilibrium</div>
+            <div class="arch-sub">Φ(P), SC, PoA &amp; Conflict Count</div>
+          </div>
+        </div>
+
+        <!-- METHODOLOGY DETAILS -->
+        <div>
+          <div class="subhead"><span class="subhead-dot"></span>Implemented Solvers &amp; Methodology</div>
+          <ul class="clean-list">
+            <li><strong>MAPF Baselines:</strong> Implemented <em>Independent A*</em> (uncoordinated lower bound), <em>Prioritized Planning</em> (sequential Space-Time A* reservations), and optimal <em>Conflict-Based Search (CBS)</em>.</li>
+            <li><strong>Best-Response Reduction:</strong> For agent <em>i</em>, remove <em>Pᵢ</em> to obtain residual loads <em>xₑ⁻ⁱ</em>, then compute exact shortest path under <em>wₑ = cₑ(xₑ⁻ⁱ + 1)</em>. Base-graph heuristics remain admissible.</li>
+            <li><strong>Update Schedules &amp; Tolling:</strong> Evaluated <em>Round-Robin</em>, <em>Random</em>, and <em>Regret-Ordered</em> BRD; verified <em>Marginal-Cost Pricing</em> <em>c*(x) = c(x) + (x−1)[c(x)−c(x−1)]</em> to recover Social Optimum.</li>
+          </ul>
+        </div>
+
+        <div class="math-box">
+          <div class="card-title">Equilibrium Seeking Loop (BRD Convergence)</div>
+          <div class="math-caption">
+            <strong>1.</strong> Initialize free-flow paths &nbsp;→&nbsp;
+            <strong>2.</strong> Select agent <em>i</em> (Round-Robin / Random / Max-Regret) &nbsp;→&nbsp;
+            <strong>3.</strong> Update <em>Pᵢ*</em> via Space-Time A* &nbsp;→&nbsp;
+            <strong>4.</strong> Terminate when Nash Gap ≤ ε (strict Φ descent).
+          </div>
+        </div>
+      </section>
+
+      <!-- COLUMN 3: RESULTS & OBSERVATIONS -->
+      <section class="col">
+        <div>
+          <div class="section-header">
+            <h2 class="section-title">Results &amp; Observations So Far</h2>
+          </div>
+        </div>
+
+        <!-- KPI STRIP -->
+        <div class="kpi-row">
+          <div class="kpi-box">
+            <div class="kpi-val">1.<span>333</span></div>
+            <div class="kpi-label">Verified PoA (N=40)</div>
+            <div class="kpi-note">Exact Pigou &amp; Braess match</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val">35 <span>→ 0</span></div>
+            <div class="kpi-label">Vertex Overlaps</div>
+            <div class="kpi-note">Active overlaps at k=20 (Ind. A* → BRD)</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val">~<span>80</span>×</div>
+            <div class="kpi-label">Speedup vs. CBS</div>
+            <div class="kpi-note">4.77 ms vs 379.8 ms (k=8)</div>
+          </div>
+        </div>
+
+        <!-- FIGURE 1: PIGOU & BRAESS -->
+        <div class="fig-frame">
+          <img src="assets/poster_fig_theory.svg" alt="Pigou and Braess Paradox Results" />
+        </div>
+
+        <!-- FIGURE 2: CONVERGENCE & CONFLICTS -->
+        <div class="fig-frame">
+          <img src="assets/poster_fig_results.svg" alt="Potential Descent and Overlap Elimination" />
+        </div>
+
+        <!-- COMPACT BENCHMARK TABLE -->
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th>Agents (k)</th>
+              <th>Ind. A* SoC (Ovl)</th>
+              <th>Prioritized SoC (Ovl)</th>
+              <th>CBS SoC (ms)</th>
+              <th>Time-Exp. BRD SoC (Ovl / ms)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>8</strong></td>
+              <td>128 (15)</td>
+              <td>134 (0)</td>
+              <td>129 (379.8)</td>
+              <td class="emph">129 (0 / 4.77 ms)</td>
+            </tr>
+            <tr>
+              <td><strong>16</strong></td>
+              <td>243 (22)</td>
+              <td>258 (0)</td>
+              <td>Limit (776.7)</td>
+              <td class="emph">247 (0 / 10.34 ms)</td>
+            </tr>
+            <tr>
+              <td><strong>20</strong></td>
+              <td>298 (35)</td>
+              <td>299 (0)</td>
+              <td>Limit (527.4)</td>
+              <td class="emph">307 (0 / 12.38 ms)</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <!-- ==================== HORIZONTAL TIMELINE (4 COMPLETED PHASES) ==================== -->
+    <section class="timeline-strip">
+      <div class="timeline-heading">
+        <div>Semester 1 Execution Timeline — Completed Milestones</div>
+        <span>4 / 4 Phases Completed</span>
+      </div>
+      <div class="timeline-track">
+        <div class="timeline-line"></div>
+        <div class="phase-item">
+          <div class="phase-badge">
+            <div class="phase-circle">P1</div>
+            <div class="phase-title">Graph &amp; Cost Engine</div>
+          </div>
+          <div class="phase-desc">Built StaticGraph, MovingAI/warehouse 2D grids, and Affine, BPR, Steep &amp; Marginal-Cost models.</div>
+        </div>
+        <div class="phase-item">
+          <div class="phase-badge">
+            <div class="phase-circle">P2</div>
+            <div class="phase-title">MAPF Baselines</div>
+          </div>
+          <div class="phase-desc">Implemented Independent A*, Prioritized Planning with reservations, and optimal Conflict-Based Search.</div>
+        </div>
+        <div class="phase-item">
+          <div class="phase-badge">
+            <div class="phase-circle">P3</div>
+            <div class="phase-title">Routing Game &amp; BRD</div>
+          </div>
+          <div class="phase-desc">Formulated Static &amp; Time-Expanded games; implemented Round-Robin, Random &amp; Regret-Ordered BRD.</div>
+        </div>
+        <div class="phase-item">
+          <div class="phase-badge">
+            <div class="phase-circle">P4</div>
+            <div class="phase-title">Empirical Verification</div>
+          </div>
+          <div class="phase-desc">Reproduced Pigou, Braess's Paradox (+33.3% NE degradation), monotonic Φ(P), and 0-overlap BRD.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+      <div class="footer-block">
+        <h3>Plans for Next Phase (Semester 2)</h3>
+        <div class="next-grid">
+          <div class="next-item"><strong>Scalable Equilibrium Algorithm:</strong> Combine BRD with path caching, priority schemes &amp; local search.</div>
+          <div class="next-item"><strong>Large-Scale Benchmarks:</strong> Evaluate on MovingAI city/warehouse maps &amp; road networks.</div>
+          <div class="next-item"><strong>Heterogeneous Agents:</strong> Extend game to agent-specific latency weights &amp; dynamic obstacles.</div>
+          <div class="next-item"><strong>Interactive Playground:</strong> Live visual debugger for PoA, Φ(P) descent &amp; space-time replay.</div>
+        </div>
+      </div>
+
+      <div class="footer-block">
+        <h3>References</h3>
+        <ul class="ref-list">
+          <li><strong>[1]</strong> R. W. Rosenthal, "A class of games possessing pure-strategy Nash equilibria," <em>Int. J. Game Theory</em>, 1973.</li>
+          <li><strong>[2]</strong> T. Roughgarden &amp; É. Tardos, "How bad is selfish routing?" <em>Journal of the ACM</em>, 49(2), 2002.</li>
+          <li><strong>[3]</strong> G. Sharon et al., "Conflict-based search for optimal multi-agent pathfinding," <em>Artificial Intelligence</em>, 2015.</li>
+          <li><strong>[4]</strong> R. Stern et al., "Multi-Agent Pathfinding: Definitions, Variants, and Benchmarks," <em>SoCS</em>, 2019.</li>
+        </ul>
+      </div>
+
+      <div class="qr-box">
+        <img src="assets/github_qr.png" alt="GitHub Repository QR Code" />
+        <div class="qr-caption">GitHub Repository</div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
